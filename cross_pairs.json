@@ -1,0 +1,16 @@
+{
+  "_purpose": "EXAMPLE / REFERENCE ONLY. Lists user x item cross-feature pairs for the CrossNSTokenizer. Each entry is [user_fid, item_fid]: train.py converts these to schema entry indices at load time.",
+  "_format": "Top-level key 'cross_pairs' is a list of two-element lists [user_fid, item_fid]. The user_fid must exist in user_int_feats (i.e. the column 'user_int_feats_{user_fid}'), and item_fid must exist in item_int_feats. Pairs whose fids are missing in the schema are dropped with a warning.",
+  "_usage": "Enable with --num_cross_tokens N (where N is the number of cross NS tokens to emit). Pass --cross_pairs_json <path> to override (default: ./cross_pairs.json). When num_cross_tokens=0 (the default), cross features are disabled regardless of this file's contents.",
+
+  "_constraint_T": "Cross tokens are appended to the NS pool. With rank_mixer_mode=full, T = num_queries*num_sequences + num_ns must divide d_model, and num_ns now includes num_cross_tokens. Default rankmixer config (num_queries=2, num_sequences=4, user_ns=5, user_dense=1, item_ns=2, d_model=64) gives base T=16; setting num_cross_tokens=16 gives T=32 (divides 64), num_cross_tokens=48 gives T=64. Other values trip the validator with a list of allowed T values.",
+
+  "_note_starter_pairs": "The pairs below are illustrative. They cross identifiers / categorical signals from the user side (e.g. demographic-style fids in U1/U2/U3 from ns_groups.json) with item-side identifiers (I1/I2). Replace with pairs that match your data's known interactions before training.",
+
+  "cross_pairs": [
+    [1, 11],
+    [15, 13],
+    [80, 5],
+    [48, 6]
+  ]
+}
